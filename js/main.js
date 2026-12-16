@@ -285,8 +285,8 @@ function setupImageViewer() {
       event.preventDefault();
       const figure = link.closest("figure");
       opener = link;
-      $("#viewer-title").textContent = link.dataset.caption || figure.querySelector("figcaption > span").textContent;
-      image.alt = link.dataset.alt || figure.querySelector("img").alt;
+      $("#viewer-title").textContent = figure.querySelector("figcaption > span").textContent;
+      image.alt = figure.querySelector("img").alt;
       image.src = link.href;
       setNaturalSize(false);
       dialog.showModal();

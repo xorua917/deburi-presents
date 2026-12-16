@@ -2,9 +2,9 @@
 
 **김태겸의 크리스마스 포트폴리오 · Christmas Edition 2026**
 
-한쪽 귀에 산타 모자를 쓴 데부리가 김태겸을 소개합니다. 철도·모빌리티를 공부하며 만든 작업과 데부리 팬 활동을 소개합니다. 대표작 **K-BUDDY**는 외국인 관광객의 한국 여행을 돕기 위해 6인 팀이 기획한 AI 여행 친구입니다. 2026년 10월 31일 멘사코리아 청소년 AI 해커톤에서 팀 대상을 받았습니다.
+한쪽 귀에 산타 모자를 쓴 데부리가 김태겸을 소개합니다. 첫 번째 대표작 **K-BUDDY**는 외국인 관광객의 한국 여행을 돕기 위해 6인 팀이 기획한 AI 여행 친구입니다. 두 번째 대표작 **BLACK POPCORN**은 스튜디오 모니터의 두 드라이버를 알파벳 B에 담은 음악 커뮤니티 브랜드 디자인입니다.
 
-**[포트폴리오 열기](https://xorua917.github.io/deburi-presents/)** · [K-BUDDY 상장과 역할 도감](https://xorua917.github.io/deburi-presents/#k-buddy) · [데부리띵 포스터](https://xorua917.github.io/deburi-presents/#deburithing)
+**[포트폴리오 열기](https://xorua917.github.io/deburi-presents/)** · [K-BUDDY 수상 기록](https://xorua917.github.io/deburi-presents/#k-buddy) · [BLACK POPCORN 설계 보드와 커버 8종](https://xorua917.github.io/deburi-presents/#black-popcorn)
 
 ![밝은 테마의 데스크톱 첫 화면. 왼쪽에 김태겸의 이름과 소개 링크가 있고, 오른쪽 눈밭에서 산타 모자를 쓴 데부리가 인사한다.](docs/screenshots/desktop-light.png)
 
@@ -24,7 +24,9 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 | --- | --- |
 | 첫 화면과 탐색 | 두 버튼으로 자기소개와 프로젝트에 이동합니다. 현재 읽는 섹션에 밑줄이 생깁니다. 모바일 메뉴는 항목 선택이나 Esc로 닫습니다. |
 | 소개와 기술 | 전공, 취미, 다음 목표를 읽고 AI·디자인·엔지니어링·웹 개발에 쓰는 도구를 확인합니다. |
-| 프로젝트 | K-BUDDY 상장과 사전 역할 도감을 확대합니다. 가계부 실행 화면, 이 사이트의 첫 화면, BLACK POPCORN 로고와 커버 시안을 보고, 별도로 최근 공개 저장소 최대 6개를 언어별로 탐색합니다. |
+| K-BUDDY | 2026년 10월 31일 멘사코리아 청소년 AI 해커톤에서 팀 대상을 받았습니다. 상장과 사전 협업용 역할 도감을 확대해 읽을 수 있습니다. |
+| BLACK POPCORN | 흑백 로고 설계 보드와 8종 컬러 커버를 같은 너비에서 비교합니다. 각 작품은 실제 크기로 확대할 수 있습니다. |
+| GitHub Archive | 두 대표작 다음에서 최근 수정한 공개 저장소를 최대 6개 보고 언어로 필터링합니다. |
 | 데부리띵 | 정사각형 굿즈 콜라주를 실제 크기로 보고 소모임의 인스타그램으로 이동합니다. [@devuri.thing](https://www.instagram.com/devuri.thing/) |
 | 크리스마스 편지 | 이름·이메일·메시지를 입력하면 각 필드 옆에서 오류를 고칠 수 있습니다. 입력 검증 데모이며 편지 내용은 저장하거나 발송하지 않습니다. |
 
@@ -61,7 +63,9 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 | 전체 페이지 | 작업물 상세 |
 | --- | --- |
 | [데스크톱 라이트](docs/screenshots/full-desktop-light.png) · [데스크톱 다크](docs/screenshots/full-desktop-dark.png) | [K-BUDDY 데스크톱](docs/screenshots/k-buddy-desktop.png) · [K-BUDDY 모바일](docs/screenshots/k-buddy-mobile.png) |
-| [모바일 라이트](docs/screenshots/full-mobile-light.png) · [모바일 다크](docs/screenshots/full-mobile-dark.png) | [데부리띵 포스터와 소개](docs/screenshots/devurithing-section.png) |
+| [모바일 라이트](docs/screenshots/full-mobile-light.png) · [모바일 다크](docs/screenshots/full-mobile-dark.png) | [BLACK POPCORN 데스크톱](docs/screenshots/black-popcorn-desktop.png) · [BLACK POPCORN 모바일](docs/screenshots/black-popcorn-mobile.png) |
+
+소개에서는 데부리 프로필과 김태겸의 전공·관심사를 함께 볼 수 있습니다. [About 데스크톱](docs/screenshots/about-desktop.png)
 
 ## 프로젝트 구조
 
