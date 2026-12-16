@@ -4,6 +4,8 @@
 
 한쪽 귀에 산타 모자를 쓴 데부리가 김태겸을 소개합니다. 철도·모빌리티에 대한 관심, 코디세이 팀 프로젝트에서 맡은 일, 캐릭터 팬 활동을 한 페이지에 담았습니다.
 
+**[포트폴리오 열기 ↗](https://xorua917.github.io/deburi-presents/)**
+
 ![밝은 테마의 데스크톱 첫 화면. 왼쪽에 김태겸의 이름과 소개 링크가 있고, 오른쪽 눈밭에서 산타 모자를 쓴 데부리가 인사한다.](docs/screenshots/desktop-light.png)
 
 [실행 방법](#실행-방법) · [주요 기능](#주요-기능) · [보너스 미션](#보너스-미션-수행-결과) · [검증 기록](docs/verification.md) · [코드 해설](docs/learning-guide.md)
@@ -58,4 +60,4 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 
 ## 배포
 
-GitHub Pages의 소스는 `main` 브랜치 루트입니다. 로컬 검증은 배포 주소와 같은 `/deburi-presents/` 하위 경로에서 수행했습니다.
+제출할 프로젝트는 [GitHub 저장소](https://github.com/xorua917/deburi-presents)의 `main` 브랜치입니다. GitHub Pages는 이 브랜치의 루트에서 사이트를 게시합니다. [배포 사이트](https://xorua917.github.io/deburi-presents/) · [배포 후 확인한 항목](docs/verification.md#공개-배포-검증)
