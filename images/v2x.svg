@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" fill="none" role="img" aria-labelledby="t"><title id="t">차량과 도로 인프라의 V2X 통신 개념도</title>
-<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" stroke="#b5e6de" stroke-opacity=".11"/><circle cx="1" cy="1" r="1" fill="#b5e6de" opacity=".24"/></pattern></defs>
-<path fill="#103d3d" d="M0 0h600v338H0z"/><path fill="url(#grid)" d="M0 0h600v338H0z"/>
-<g transform="rotate(-15 300 230)"><path d="M-40 212h700v82H-40z" fill="#21524f" stroke="#94c8b9" stroke-width="2"/><path d="M-30 252h660" stroke="#a1c2b8" stroke-dasharray="19 15" stroke-width="2"/>
-<g transform="translate(165 246)"><rect x="-45" y="-15" width="91" height="34" rx="12" fill="#e8cb8b"/><path d="m-21-11-6 26h37l8-26z" fill="#184444"/><path d="M-7-10-13 14" stroke="#e8cb8b" stroke-width="3"/><path d="M37-9v6m-2 9v7" stroke="#fffae8" stroke-width="4"/></g></g>
-<g stroke="#e8cb8b" stroke-linecap="round"><path d="M405 194v-77m-18 78 18-9 18 9" stroke-width="4"/><circle cx="405" cy="111" r="5" fill="#e8cb8b"/><path d="M394 101q-10 10 0 21m22-21q10 10 0 21m-30-30q-19 20 0 38m38-38q19 19 0 38" stroke-width="2.5"/></g>
-<path d="M181 247Q242 107 379 112" stroke="#ffdf96" stroke-width="2.5" stroke-dasharray="5 7"/>
-<g font-family="Arial,sans-serif" fill="#fff4d6"><text x="29" y="50" font-weight="700" font-size="28">V2X</text><text x="28" y="74" font-size="12" letter-spacing="2">VEHICLE TO EVERYTHING</text><text x="125" y="306" font-size="14">VEHICLE</text><text x="388" y="69" font-size="14">INFRASTRUCTURE</text></g></svg>

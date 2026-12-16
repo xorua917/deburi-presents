@@ -1,14 +1,14 @@
-# DEBURI PRESENTS
+# DEVURI PRESENTS
 
 **김태겸의 크리스마스 포트폴리오 · Christmas Edition 2026**
 
-한쪽 귀에 산타 모자를 쓴 데부리가 김태겸을 소개합니다. 철도·모빌리티에 대한 관심, 코디세이 팀 프로젝트에서 맡은 일, 캐릭터 팬 활동을 한 페이지에 담았습니다.
+한쪽 귀에 산타 모자를 쓴 데부리가 김태겸을 소개합니다. 철도·모빌리티를 공부하며 만든 작업과 데부리 팬 활동을 소개합니다. 대표작 **K-BUDDY**는 외국인 관광객의 한국 여행을 돕기 위해 6인 팀이 기획한 AI 여행 친구입니다. 2026년 10월 31일 멘사코리아 청소년 AI 해커톤에서 팀 대상을 받았습니다.
 
-**[포트폴리오 열기 ↗](https://xorua917.github.io/deburi-presents/)**
+**[포트폴리오 열기](https://xorua917.github.io/deburi-presents/)** · [K-BUDDY 상장과 역할 도감](https://xorua917.github.io/deburi-presents/#k-buddy) · [데부리띵 포스터](https://xorua917.github.io/deburi-presents/#deburithing)
 
 ![밝은 테마의 데스크톱 첫 화면. 왼쪽에 김태겸의 이름과 소개 링크가 있고, 오른쪽 눈밭에서 산타 모자를 쓴 데부리가 인사한다.](docs/screenshots/desktop-light.png)
 
-[실행 방법](#실행-방법) · [주요 기능](#주요-기능) · [보너스 미션](#보너스-미션-수행-결과) · [화면 설계의 이유](#화면-설계의-이유) · [검증 기록](docs/verification.md) · [코드 해설](docs/learning-guide.md)
+[실행 방법](#실행-방법) · [주요 기능](#주요-기능) · [보너스 미션](#보너스-미션-수행-결과) · [화면 설계의 이유](#화면-설계의-이유) · [검증 기록](docs/verification.md) · [디자인 전후 비교](docs/design-refinement.md) · [코드 해설](docs/learning-guide.md)
 
 ## 실행 방법
 
@@ -22,10 +22,10 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 
 | 화면 | 해볼 수 있는 일 |
 | --- | --- |
-| 첫 화면과 탐색 | 두 버튼으로 자기소개와 프로젝트에 이동합니다. 모바일 메뉴는 항목을 고르거나 Esc를 누르면 닫힙니다. |
-| 소개와 기술 | 전공, 취미, 다음 목표를 읽고 AI·창작·엔지니어링에 쓰는 도구를 확인합니다. |
-| 프로젝트 | V2X 팀 프로젝트의 기획·일정 관리 역할을 읽고, 최근 수정한 공개 저장소 최대 6개를 언어별로 살펴봅니다. 요청 제한이나 연결 오류가 생기면 직접 다시 시도할 수 있습니다. |
-| 데부리띵 | 후드 디테일과 팬 활동 이야기를 보고 두 인스타그램 계정으로 이동합니다. |
+| 첫 화면과 탐색 | 두 버튼으로 자기소개와 프로젝트에 이동합니다. 현재 읽는 섹션에 밑줄이 생깁니다. 모바일 메뉴는 항목 선택이나 Esc로 닫습니다. |
+| 소개와 기술 | 전공, 취미, 다음 목표를 읽고 AI·디자인·엔지니어링·웹 개발에 쓰는 도구를 확인합니다. |
+| 프로젝트 | K-BUDDY 상장과 사전 역할 도감을 확대합니다. 가계부 실행 화면, 이 사이트의 첫 화면, BLACK POPCORN 로고와 커버 시안을 보고, 별도로 최근 공개 저장소 최대 6개를 언어별로 탐색합니다. |
+| 데부리띵 | 정사각형 굿즈 콜라주를 실제 크기로 보고 소모임의 인스타그램으로 이동합니다. [@devuri.thing](https://www.instagram.com/devuri.thing/) |
 | 크리스마스 편지 | 이름·이메일·메시지를 입력하면 각 필드 옆에서 오류를 고칠 수 있습니다. 입력 검증 데모이며 편지 내용은 저장하거나 발송하지 않습니다. |
 
 - **스크롤** · 60px부터 헤더 배경이 바뀌고, 300px부터 맨 위로 버튼이 나타납니다. 등장 효과를 적용한 요소는 20%가 보이면 한 번 재생됩니다. 동작 줄이기를 설정하면 인사말과 본문을 바로 읽을 수 있습니다.
@@ -56,7 +56,12 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 | [라이트 · 1440 × 900](docs/screenshots/desktop-light.png) | [라이트 · 390 × 844](docs/screenshots/mobile-light.png) |
 | [다크 · 1440 × 900](docs/screenshots/desktop-dark.png) | [다크 · 390 × 844](docs/screenshots/mobile-dark.png) |
 
-**아트 디렉션.** 최신 산타 모자 시안을 바탕으로 이미지 편집을 거쳐 글자 없는 장면을 제작했습니다. 이름, 메뉴, 말풍선, 버튼은 선택하고 조작할 수 있는 HTML입니다. 모바일에서는 캐릭터와 안테나가 들어오는 별도 크롭을 씁니다. 다크 테마는 같은 장면의 좌측 조명과 페이지 색을 CSS로 바꿉니다. 팬 활동 섹션의 후드 사진은 승인된 원본 시안에서 직접 자른 이미지입니다.
+**아트 디렉션.** 최신 산타 모자 시안을 바탕으로 이미지 편집을 거쳐 글자 없는 장면을 제작했습니다. 이름, 메뉴, 말풍선, 버튼은 선택하고 조작할 수 있는 HTML입니다. 모바일에서는 캐릭터와 안테나가 들어오는 별도 크롭을 씁니다. 다크 테마는 같은 장면의 좌측 조명과 페이지 색을 CSS로 바꿉니다. 상장과 역할 도감은 테두리까지 보여 주며, 작은 글자는 **확대 → 실제 크기**로 읽을 수 있습니다. 데부리띵 모집 포스터는 정사각형 전체를 실었습니다.
+
+| 전체 페이지 | 작업물 상세 |
+| --- | --- |
+| [데스크톱 라이트](docs/screenshots/full-desktop-light.png) · [데스크톱 다크](docs/screenshots/full-desktop-dark.png) | [K-BUDDY 데스크톱](docs/screenshots/k-buddy-desktop.png) · [K-BUDDY 모바일](docs/screenshots/k-buddy-mobile.png) |
+| [모바일 라이트](docs/screenshots/full-mobile-light.png) · [모바일 다크](docs/screenshots/full-mobile-dark.png) | [데부리띵 포스터와 소개](docs/screenshots/devurithing-section.png) |
 
 ## 프로젝트 구조
 
@@ -65,7 +70,7 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 | [index.html](index.html) | 문서 영역과 읽기 순서, 탐색 링크, 편지 폼의 이름표와 이미지 대체 텍스트를 정합니다. |
 | [css/style.css](css/style.css) | 같은 HTML에 색상·서체 변수를 적용하고 화면 폭과 동작 줄이기 설정에 맞춰 배치와 효과를 바꿉니다. |
 | [js/main.js](js/main.js) | `defer`로 HTML 파싱 후 실행됩니다. 메뉴와 폼의 이벤트를 받고 GitHub 응답과 사용자 선택을 화면에 반영합니다. |
-| [images](images) · [fonts](fonts) | WebP 장면, SVG 도식·심벌, 로컬 서체와 라이선스 |
+| [images](images) · [fonts](fonts) | 크리스마스 장면, 팀 수상 자료, 디자인 작업물, 로컬 서체와 라이선스 |
 | [검증 기록](docs/verification.md) · [학습 가이드](docs/learning-guide.md) | 공식 요구사항별 실행 결과와 코드에서 따라가는 여섯 가지 학습 목표 |
 
 ## 배포

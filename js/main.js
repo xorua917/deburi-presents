@@ -69,18 +69,35 @@ function setupNavigation() {
   wideScreen.addEventListener("change", () => setMenu(false));
   const header = $("#site-header");
   const back = $("#back-top");
+  const sections = Array.from(document.querySelectorAll("#navigation a"), (link) => ({
+    link, section: document.getElementById(link.hash.slice(1)),
+  }));
+  let currentLink = null;
   let scheduled = false;
   const updateScroll = () => {
     header.classList.toggle("is-scrolled", window.scrollY >= 60);
     back.hidden = window.scrollY < 300;
+    const readingLine = header.offsetHeight + Math.min(140, window.innerHeight * 0.16);
+    const current = sections.find(({section}) => {
+      const bounds = section.getBoundingClientRect();
+      return bounds.top <= readingLine && bounds.bottom > readingLine;
+    })?.link || null;
+    if (current !== currentLink) {
+      currentLink?.removeAttribute("aria-current");
+      current?.setAttribute("aria-current", "location");
+      currentLink = current;
+    }
     scheduled = false;
   };
-  window.addEventListener("scroll", () => {
+  const scheduleScroll = () => {
     if (!scheduled) {
       scheduled = true;
       requestAnimationFrame(updateScroll);
     }
-  }, {passive: true});
+  };
+  window.addEventListener("scroll", scheduleScroll, {passive: true});
+  window.addEventListener("resize", scheduleScroll);
+  if ("ResizeObserver" in window) new ResizeObserver(scheduleScroll).observe($("#main"));
   back.addEventListener("click", () => {
     $(".brand").focus({preventScroll: true});
     window.scrollTo({top: 0, behavior: reducedMotion.matches ? "instant" : "smooth"});
@@ -151,8 +168,8 @@ function renderProjects() {
   const filters = $("#repo-filters");
   const shown = language ? data.filter((repo) => repo.language === language) : data;
   const messages = {
-    loading: "프로젝트를 불러오는 중입니다.",
-    empty: "표시할 프로젝트가 없습니다.",
+    loading: "공개 저장소를 불러오는 중입니다.",
+    empty: "표시할 공개 저장소가 없습니다.",
     error,
     success: `${language || "전체"} · 저장소 ${shown.length}개`,
   };
@@ -193,7 +210,7 @@ async function loadProjects() {
     if (response.status === 403 || response.status === 429) {
       throw new Error("GitHub API 요청이 제한되었습니다. 잠시 후 다시 시도해 주세요.");
     }
-    if (!response.ok) throw new Error("프로젝트를 불러올 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.");
+    if (!response.ok) throw new Error();
     const records = await response.json();
     if (!Array.isArray(records)) throw new TypeError();
     const data = records.map(normalizeRepo).filter(Boolean).slice(0, 6);
@@ -202,7 +219,7 @@ async function loadProjects() {
   } catch (error) {
     state.projects.status = "error";
     state.projects.error = error instanceof Error && error.message.startsWith("GitHub API") ?
-      error.message : "프로젝트를 불러올 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.";
+      error.message : "공개 저장소를 불러올 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.";
   } finally {
     window.clearTimeout(timeout);
     renderProjects();
@@ -239,13 +256,70 @@ function setupForm() {
     fields.forEach(check);
     const invalid = fields.find((field) => state.form.errors[field.name]);
     state.form.submitted = !invalid;
-    $("#form-status").textContent = invalid ? "표시된 입력 항목을 확인해 주세요." : "입력 내용을 확인했습니다!";
+    $("#form-status").textContent = invalid ? "표시된 입력 항목을 확인해 주세요." : "입력 내용을 확인했습니다. 실제 메시지는 전송되지 않습니다.";
     if (invalid) invalid.focus();
   });
   $("#letter-fields").disabled = false;
 }
 
+function setupImageViewer() {
+  const dialog = $("#image-viewer");
+  if (typeof dialog.showModal !== "function") return;
+  const image = $("#viewer-image");
+  const size = $("#viewer-size");
+  const close = $("#viewer-close");
+  const canvas = dialog.querySelector(".viewer-canvas");
+  let opener = null;
+
+  function setNaturalSize(natural) {
+    canvas.classList.toggle("natural-size", natural);
+    size.setAttribute("aria-pressed", String(natural));
+    size.textContent = natural ? "화면에 맞춤" : "실제 크기";
+    canvas.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll("a[data-zoom]").forEach((link) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const figure = link.closest("figure");
+      opener = link;
+      $("#viewer-title").textContent = link.dataset.caption || figure.querySelector("figcaption > span").textContent;
+      image.alt = link.dataset.alt || figure.querySelector("img").alt;
+      image.src = link.href;
+      setNaturalSize(false);
+      dialog.showModal();
+      root.classList.add("viewer-open");
+      close.focus({preventScroll: true});
+    });
+  });
+  size.addEventListener("click", () => setNaturalSize(!canvas.classList.contains("natural-size")));
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    if (event.shiftKey && document.activeElement === size) {
+      event.preventDefault();
+      canvas.focus();
+    } else if (!event.shiftKey && document.activeElement === canvas) {
+      event.preventDefault();
+      size.focus();
+    }
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    root.classList.remove("viewer-open");
+    image.removeAttribute("src");
+    opener?.focus({preventScroll: true});
+  });
+}
+
 setupNavigation();
+setupImageViewer();
 setupMotion();
 setupForm();
 $("#repo-retry").addEventListener("click", loadProjects);
