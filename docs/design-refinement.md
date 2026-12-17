@@ -2,6 +2,20 @@
 
 크리스마스 인사에서 시작해 김태겸의 프로필, 도구, 두 대표작, 개발 기록, 팬 활동과 편지를 차례로 읽습니다. 대표작은 수상 날짜와 팀 규모를 확인할 수 있는 K-BUDDY, 로고가 커버로 확장되는 과정을 볼 수 있는 BLACK POPCORN입니다.
 
+## GitHub Archive
+
+두 대표작을 읽은 다음에는 여러 작업의 목적을 비교할 수 있도록 제목 크기와 강조색을 줄여 구분했습니다. 1440px에서 이전 카드는 네 개와 두 개로 나뉘었고, `codyssey-linux-permissions`의 화살표가 한 줄을 혼자 차지했습니다. 이제 한 행에 세 장을 놓고 제목 안에서 이름과 화살표에 각자 열을 줍니다. [수정 전 화면](before/archive-desktop-light.webp) · [수정 후 화면](screenshots/archive/desktop-light.webp)
+
+| 화면 | 확인할 차이 |
+| --- | --- |
+| 1440px [라이트](screenshots/archive/desktop-light.webp) · [다크](screenshots/archive/desktop-dark.webp) | 설명 길이가 달라도 같은 행의 구분선과 하단 정보가 맞습니다. 언어는 테마 강조색과 텍스트로 표시합니다. 수정일은 GitHub가 제공하는 UTC 날짜입니다. |
+| 390px [라이트](screenshots/archive/mobile-light.webp) · [다크](screenshots/archive/mobile-dark.webp) | 한 열로 읽고, 필터와 건수는 남은 폭에 따라 줄을 바꿉니다. 카드의 제목과 본문 어디에서든 같은 링크를 열 수 있습니다. |
+| [언어 선택](screenshots/archive/language-filter.webp) | Python 5건을 선택한 순간입니다. 키보드 포커스 테두리와 선택한 필터의 배경색이 구별됩니다. |
+| [설명 누락](screenshots/archive/missing-description.webp) | 첫 카드의 설명을 비운 테스트 응답입니다. 제목과 하단 정보는 남고 설명 문단은 생략됩니다. |
+| [요청 실패](screenshots/archive/error.webp) | HTTP 500을 재현했습니다. 안내와 다시 시도 버튼으로 복구할 수 있습니다. |
+
+전후 화면은 각 시점의 공개 API 응답을 저장해 재현했습니다. 설명을 정비하면서 최신 순서가 달라졌습니다. 같은 여섯 프로젝트를 비교하는 검사에는 정비 전 Linux 실습 5개와 역노트의 새 설명을 사용했습니다. [19개 저장소 변경 기록](repository-descriptions.md) · [검증 조건](verification.md#archive-회귀-검사)
+
 ## 화면 비교
 
 같은 Chrome에서 같은 여섯 저장소의 응답을 사용해 직전 공개본과 개편본을 촬영했습니다. 첫 화면·About·두 대표작 캡처는 README에서도 열 수 있습니다. [캡처 목록](../README.md#검증-화면)
@@ -9,7 +23,7 @@
 | 화면 | 개편 전 | 개편 후 |
 | --- | --- | --- |
 | 데스크톱 라이트 · 1440×900 | K-BUDDY 아래의 작은 작업 카드에 로고가 실렸습니다. [이전 Projects](before/desktop-light.webp) | 두 번째 대표작에서 로고 비례와 컬러 응용을 각각 한 화면 너비로 볼 수 있습니다. [K-BUDDY](screenshots/k-buddy-desktop.png) · [BLACK POPCORN](screenshots/black-popcorn-desktop.png) |
-| 모바일 다크 · 390×844 | 작은 작업 카드가 한 열로 이어졌습니다. [이전 Projects](before/mobile-dark.webp) | 팀 수상 자료에서 브랜드 설계와 커버로 이어진 뒤 GitHub Archive가 나옵니다. 같은 조건에서 문서 높이는 9,705px에서 9,136px로 줄었습니다. [현재 전체 화면](screenshots/full-mobile-dark.png) |
+| 모바일 다크 · 390×844 | 작은 작업 카드가 한 열로 이어졌습니다. [이전 Projects](before/mobile-dark.webp) | 팀 수상 자료에서 브랜드 설계와 커버로 이어진 뒤 GitHub Archive가 나옵니다. [현재 전체 화면](screenshots/full-mobile-dark.png) |
 | About | 프로필 사진에서 추가 캐릭터 자료로 이동하는 링크가 있었습니다. | 딸기 케이크 앞의 데부리와 ‘김태겸을 소개하는 아바타’라는 캡션을 함께 읽습니다. [현재 About](screenshots/about-desktop.png) |
 
 ## 대표 프로젝트와 자료
@@ -23,7 +37,9 @@
 
 첫 검수에서 데스크톱의 브랜드 소개 마지막 단어만 다음 줄로 떨어졌습니다. 리드 문장의 줄 길이를 균형 있게 조정하고 작은 화면용 프로젝트 제목 크기를 다시 잡은 뒤 열 가지 화면 폭을 두 테마로 다시 렌더링했습니다. [현재 데스크톱 전체 화면](screenshots/full-desktop-light.png)
 
-## 디자인 자체 평가
+## 대표작 개편 당시의 디자인 자체 평가
+
+아래 점수와 이전 화면 높이는 12월 17일 대표작 개편 당시 기록입니다. 이번 Archive 검수 결과는 [화면별 확인표](#github-archive)에 정리했습니다.
 
 | 평가 항목 | 점수 / 배점 | 화면에서 확인한 근거 |
 | --- | ---: | --- |

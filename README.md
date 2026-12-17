@@ -2,13 +2,13 @@
 
 **김태겸의 크리스마스 포트폴리오 · Christmas Edition 2026**
 
+[동료평가 가이드](docs/peer-review-guide.md) · [실행 방법](#실행-방법) · [주요 기능](#주요-기능) · [보너스 미션](#보너스-미션-수행-결과) · [화면 설계의 이유](#화면-설계의-이유) · [학습 가이드](docs/learning-guide.md) · [검증 기록](docs/verification.md) · [프로젝트 구조](#프로젝트-구조)
+
 한쪽 귀에 산타 모자를 쓴 데부리가 김태겸을 소개합니다. 첫 번째 대표작 **K-BUDDY**는 외국인 관광객의 한국 여행을 돕기 위해 6인 팀이 기획한 AI 여행 친구입니다. 두 번째 대표작 **BLACK POPCORN**은 스튜디오 모니터의 두 드라이버를 알파벳 B에 담은 음악 커뮤니티 브랜드 디자인입니다.
 
 **[포트폴리오 열기](https://xorua917.github.io/deburi-presents/)** · [K-BUDDY 수상 기록](https://xorua917.github.io/deburi-presents/#k-buddy) · [BLACK POPCORN 설계 보드와 커버 8종](https://xorua917.github.io/deburi-presents/#black-popcorn)
 
 ![밝은 테마의 데스크톱 첫 화면. 왼쪽에 김태겸의 이름과 소개 링크가 있고, 오른쪽 눈밭에서 산타 모자를 쓴 데부리가 인사한다.](docs/screenshots/desktop-light.png)
-
-[실행 방법](#실행-방법) · [주요 기능](#주요-기능) · [보너스 미션](#보너스-미션-수행-결과) · [화면 설계의 이유](#화면-설계의-이유) · [검증 기록](docs/verification.md) · [디자인 전후 비교](docs/design-refinement.md) · [코드 해설](docs/learning-guide.md)
 
 ## 실행 방법
 
@@ -18,6 +18,8 @@
 
 HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이미지는 저장소에서 제공하고 프로젝트 목록은 방문 시 GitHub 공개 API로 조회합니다.
 
+개선본을 평가할 때는 `feature/peer-review-refinement`를 열고 주소 끝에 `#archive`를 붙이면 개발 기록으로 바로 이동합니다. [브랜치에서 확인할 항목](docs/peer-review-guide.md)
+
 ## 주요 기능
 
 | 화면 | 해볼 수 있는 일 |
@@ -26,7 +28,7 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 | 소개와 기술 | 전공, 취미, 다음 목표를 읽고 AI·디자인·엔지니어링·웹 개발에 쓰는 도구를 확인합니다. |
 | K-BUDDY | 2026년 10월 31일 멘사코리아 청소년 AI 해커톤에서 팀 대상을 받았습니다. 상장과 사전 협업용 역할 도감을 확대해 읽을 수 있습니다. |
 | BLACK POPCORN | 흑백 로고 설계 보드와 8종 컬러 커버를 같은 너비에서 비교합니다. 각 작품은 실제 크기로 확대할 수 있습니다. |
-| GitHub Archive | 두 대표작 다음에서 최근 수정한 공개 저장소를 최대 6개 보고 언어로 필터링합니다. |
+| GitHub Archive | 최근 수정한 공개 저장소를 최대 6개 표시합니다. 설명, 언어, 수정일을 읽고 언어별로 좁혀 보세요. 언어 정보가 없는 항목은 ‘언어 미지정’ 필터로 모을 수 있습니다. [화면 비교](docs/design-refinement.md#github-archive) · [저장소 설명 기록](docs/repository-descriptions.md) |
 | 데부리띵 | 정사각형 굿즈 콜라주를 실제 크기로 보고 소모임의 인스타그램으로 이동합니다. [@devuri.thing](https://www.instagram.com/devuri.thing/) |
 | 크리스마스 편지 | 이름·이메일·메시지를 입력하면 각 필드 옆에서 오류를 고칠 수 있습니다. 입력 검증 데모이며 편지 내용은 저장하거나 발송하지 않습니다. |
 
@@ -67,6 +69,8 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 
 소개에서는 데부리 프로필과 김태겸의 전공·관심사를 함께 볼 수 있습니다. [About 데스크톱](docs/screenshots/about-desktop.png)
 
+GitHub Archive의 필터와 오류 화면까지 보려면 [상태별 캡처 7장](docs/design-refinement.md#github-archive)을 여세요.
+
 ## 프로젝트 구조
 
 | 경로 | 역할 |
@@ -76,7 +80,8 @@ HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이�
 | [js/main.js](js/main.js) | `defer`로 HTML 파싱 후 실행됩니다. 메뉴와 폼의 이벤트를 받고 GitHub 응답과 사용자 선택을 화면에 반영합니다. |
 | [images](images) · [fonts](fonts) | 크리스마스 장면, 팀 수상 자료, 디자인 작업물, 로컬 서체와 라이선스 |
 | [검증 기록](docs/verification.md) · [학습 가이드](docs/learning-guide.md) | 공식 요구사항별 실행 결과와 코드에서 따라가는 여섯 가지 학습 목표 |
+| [Archive 회귀 테스트](tests/archive.cjs) | 고정 응답으로 빈 필드, 긴 제목, 필터, 키보드와 시간 초과를 재현합니다. [테스트 실행법](docs/verification.md#archive-회귀-검사) |
 
 ## 배포
 
-제출할 프로젝트는 [GitHub 저장소](https://github.com/xorua917/deburi-presents)의 `main` 브랜치입니다. GitHub Pages는 이 브랜치의 루트에서 사이트를 게시합니다. [배포 사이트](https://xorua917.github.io/deburi-presents/) · [배포 후 확인한 항목](docs/verification.md#공개-배포-검증)
+[운영 사이트](https://xorua917.github.io/deburi-presents/)는 [main 브랜치](https://github.com/xorua917/deburi-presents/tree/main) 루트에서 게시됩니다. 개선 브랜치를 병합하기 전에는 운영 화면과 이 문서의 Archive 캡처가 다를 수 있습니다. [배포 검증](docs/verification.md#공개-배포-검증)
