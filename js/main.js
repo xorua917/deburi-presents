@@ -6,7 +6,11 @@ const themeKey = "deburi-theme";
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const wideScreen = window.matchMedia("(min-width: 768px)");
-const api = "https://api.github.com/users/xorua917/repos?type=owner&sort=updated&direction=desc&per_page=6";
+const githubOwner = "xorua917";
+const projectLimit = 6;
+const requestTimeoutMs = 12000;
+const unspecifiedLanguage = "언어 미지정";
+const api = `https://api.github.com/users/${githubOwner}/repos?type=owner&sort=updated&direction=desc&per_page=${projectLimit}`;
 
 function savedTheme() {
   try {
@@ -34,13 +38,14 @@ function renderTheme() {
 
 function setMenu(open) {
   state.menuOpen = open;
-  $("#menu-toggle").classList.toggle("active", open);
+  const toggle = $("#menu-toggle");
+  toggle.classList.toggle("active", open);
   $("#navigation").classList.toggle("active", open);
-  $("#menu-toggle").setAttribute("aria-expanded", String(open));
-  $("#menu-toggle").setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
 }
 
-function setupNavigation() {
+function setupTheme() {
   renderTheme();
   $("#theme-toggle").addEventListener("click", () => {
     state.theme = state.theme === "light" ? "dark" : "light";
@@ -53,6 +58,9 @@ function setupNavigation() {
     state.theme = systemDark.matches ? "dark" : "light";
     renderTheme();
   });
+}
+
+function setupNavigation() {
   $("#menu-toggle").addEventListener("click", () => setMenu(!state.menuOpen));
   $("#navigation").addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
@@ -67,6 +75,10 @@ function setupNavigation() {
     if (state.menuOpen && !event.target.closest(".site-header")) setMenu(false);
   });
   wideScreen.addEventListener("change", () => setMenu(false));
+  root.classList.add("js");
+}
+
+function setupScroll() {
   const header = $("#site-header");
   const back = $("#back-top");
   const sections = Array.from(document.querySelectorAll("#navigation a"), (link) => ({
@@ -103,7 +115,6 @@ function setupNavigation() {
     window.scrollTo({top: 0, behavior: reducedMotion.matches ? "instant" : "smooth"});
   });
   updateScroll();
-  root.classList.add("js");
 }
 
 function setupMotion() {
@@ -130,16 +141,40 @@ function setupMotion() {
   }, 72);
 }
 
+function optionalText(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
 function normalizeRepo(raw) {
-  if (!raw || raw.private || typeof raw.name !== "string" || !/^[\w.-]+$/.test(raw.name)) return null;
-  let url;
-  try { url = new URL(raw.html_url); } catch { return null; }
-  if (url.origin !== "https://github.com" || url.pathname !== `/xorua917/${raw.name}`) return null;
+  if (!raw || raw.private) return null;
+  const name = optionalText(raw.name);
+  if (!/^[\w.-]+$/.test(name) || name === "." || name === "..") return null;
+  // Only link to the canonical public repository, never an arbitrary response URL.
+  const href = `https://github.com/${githubOwner}/${name}`;
+  if (raw.html_url !== href) return null;
   return {
-    name: raw.name, href: url.href,
-    description: typeof raw.description === "string" && raw.description.trim() ? raw.description : "등록된 설명이 없습니다.",
-    language: typeof raw.language === "string" && raw.language.trim() ? raw.language : "언어 미지정",
+    name, href,
+    description: optionalText(raw.description),
+    language: optionalText(raw.language) || unspecifiedLanguage,
+    updated: optionalText(raw.updated_at).slice(0, 10),
   };
+}
+
+function repoDetails(repo) {
+  const details = document.createElement("div");
+  details.className = "card-details";
+  const language = document.createElement("span");
+  language.className = repo.language === unspecifiedLanguage ? "sr-only" : "card-language";
+  language.textContent = repo.language;
+  details.append(language);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(repo.updated)) {
+    const date = document.createElement("time");
+    date.dateTime = repo.updated;
+    date.textContent = repo.updated.replaceAll("-", ".");
+    date.title = "최근 수정일 (UTC)";
+    details.append(date);
+  }
+  return details;
 }
 
 function repoCard(repo) {
@@ -150,22 +185,53 @@ function repoCard(repo) {
   link.href = repo.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = `${repo.name} ↗`;
+  link.setAttribute("aria-label", `${repo.name} GitHub 저장소 (새 탭)`);
+  const name = document.createElement("span");
+  name.textContent = repo.name;
+  const arrow = document.createElement("span");
+  arrow.className = "card-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↗";
+  link.append(name, arrow);
   heading.append(link);
-  const description = document.createElement("p");
-  description.className = "card-desc";
-  description.textContent = repo.description;
-  const language = document.createElement("span");
-  language.className = "card-language";
-  language.textContent = repo.language;
-  card.append(heading, description, language);
+  card.append(heading);
+  if (repo.description) {
+    const description = document.createElement("p");
+    description.className = "card-desc";
+    description.textContent = repo.description;
+    card.append(description);
+  }
+  card.append(repoDetails(repo));
   return card;
+}
+
+function renderFilters({status, data, language}) {
+  const filters = $("#repo-filters");
+  filters.hidden = status !== "success";
+  if (filters.hidden) {
+    filters.replaceChildren();
+    return;
+  }
+  // Keep the same buttons while filtering so keyboard focus stays on the selection.
+  if (!filters.childElementCount) {
+    const languages = ["", ...new Set(data.map((repo) => repo.language))];
+    filters.replaceChildren(...languages.map((label) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter";
+      button.dataset.language = label;
+      button.textContent = label || "전체";
+      return button;
+    }));
+  }
+  filters.querySelectorAll("button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  });
 }
 
 function renderProjects() {
   const {status, data, language, error} = state.projects;
   const list = $("#repo-list");
-  const filters = $("#repo-filters");
   const shown = language ? data.filter((repo) => repo.language === language) : data;
   const messages = {
     loading: "공개 저장소를 불러오는 중입니다.",
@@ -175,26 +241,7 @@ function renderProjects() {
   };
   list.setAttribute("aria-busy", String(status === "loading"));
   list.replaceChildren(...shown.map(repoCard));
-  filters.hidden = status !== "success";
-  if (status === "success") {
-    const languages = ["", ...new Set(data.map((repo) => repo.language))];
-    // Preserve the focused filter across selection changes.
-    if (!filters.childElementCount) {
-      filters.replaceChildren(...languages.map((label) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "filter";
-        button.dataset.language = label;
-        button.textContent = label || "전체";
-        return button;
-      }));
-    }
-    filters.querySelectorAll("button").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.language === language));
-    });
-  } else {
-    filters.replaceChildren();
-  }
+  renderFilters(state.projects);
   $("#repo-status").textContent = messages[status];
   $("#repo-retry").hidden = status !== "error";
 }
@@ -204,22 +251,25 @@ async function loadProjects() {
   state.projects = {status: "loading", data: [], language: "", error: ""};
   renderProjects();
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 12000);
+  const timeout = window.setTimeout(() => controller.abort(), requestTimeoutMs);
+  let response;
   try {
-    const response = await fetch(api, {signal: controller.signal, credentials: "omit"});
-    if (response.status === 403 || response.status === 429) {
-      throw new Error("GitHub API 요청이 제한되었습니다. 잠시 후 다시 시도해 주세요.");
-    }
-    if (!response.ok) throw new Error();
+    response = await fetch(api, {signal: controller.signal, credentials: "omit"});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const records = await response.json();
     if (!Array.isArray(records)) throw new TypeError();
-    const data = records.map(normalizeRepo).filter(Boolean).slice(0, 6);
+    const data = records.map(normalizeRepo).filter(Boolean).slice(0, projectLimit);
     state.projects.data = data;
     state.projects.status = data.length ? "success" : "empty";
-  } catch (error) {
+  } catch {
     state.projects.status = "error";
-    state.projects.error = error instanceof Error && error.message.startsWith("GitHub API") ?
-      error.message : "공개 저장소를 불러올 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.";
+    if (controller.signal.aborted) {
+      state.projects.error = "GitHub 응답 시간이 초과되었습니다. 다시 시도해 주세요.";
+    } else if ([403, 429].includes(response?.status)) {
+      state.projects.error = "GitHub API 요청이 제한되었습니다. 잠시 후 다시 시도해 주세요.";
+    } else {
+      state.projects.error = "공개 저장소를 불러올 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.";
+    }
   } finally {
     window.clearTimeout(timeout);
     renderProjects();
@@ -318,7 +368,9 @@ function setupImageViewer() {
   });
 }
 
+setupTheme();
 setupNavigation();
+setupScroll();
 setupImageViewer();
 setupMotion();
 setupForm();
