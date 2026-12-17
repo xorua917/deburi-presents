@@ -2,12 +2,14 @@
 
 ## 시작하기
 
-1. [개선 브랜치](https://github.com/xorua917/deburi-presents/tree/feature/peer-review-refinement)를 열어 내려받습니다. Git으로 새로 받으려면 아래 명령을 사용합니다.
+[배포 사이트](https://xorua917.github.io/deburi-presents/)에서 바로 확인할 수 있습니다. 코드를 따라가려면 아래 순서로 실행하세요.
+
+1. [main 브랜치](https://github.com/xorua917/deburi-presents/tree/main)를 내려받습니다. Git으로 받으려면 아래 명령을 사용합니다.
 2. VS Code에서 저장소 루트를 열고 `index.html`에서 **Go Live**를 누릅니다. [Live Server 실행 방법](../README.md#실행-방법)
 3. Chrome에서 창을 줄였다가 넓히고, 테마를 바꾼 뒤 새로고침합니다. Projects의 두 대표작을 지나 [개발 기록](http://localhost:5500/#archive)에서 언어를 골라 보세요. 마지막으로 편지를 빈 상태로 제출하고 한 칸씩 고칩니다.
 
 ```bash
-git clone --branch feature/peer-review-refinement --single-branch https://github.com/xorua917/deburi-presents.git
+git clone --branch main --single-branch https://github.com/xorua917/deburi-presents.git
 ```
 
 **평가 범위** · 아래 PASS는 개선본의 코드, Chrome 실행 결과와 설명 자료를 대조한 자체 판정입니다. 각 질문의 설명 링크를 읽기 전에 화면에서 관찰한 변화를 자신의 말로 설명해 보세요. [기준 커밋과 공식 평가 상태](verification.md#검증-기준선)

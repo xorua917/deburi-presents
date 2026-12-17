@@ -6,7 +6,7 @@
 
 - **기존 평가** · 사용자가 알려 준 네이토 결과는 12월 17일 05시 35분 56초(한국 시간) 15/15입니다. 평가한 SHA가 없어 해당 버전과 기준선의 정확한 차이는 확인할 수 없습니다.
 - **개선본** · `feature/peer-review-refinement`에서 [15개 항목](peer-review-guide.md#평가-기준과-실행-근거)을 코드·실행·설명에 대조해 자체 검증 15/15 PASS로 판정했습니다. 설명 자료만으로 발표자의 이해도나 보너스 점수를 매기지 않았습니다.
-- **공식 재평가** · 개선본의 네이토 결과는 아직 확인하지 못했습니다. 공식 15/15를 다시 확인하기 전에는 `main` 병합과 Pages 교체를 보류합니다. [저장소 설명 변경](repository-descriptions.md)은 GitHub 메타데이터이므로 기존 사이트에서도 보입니다.
+- **공식 재평가** · 개선본의 네이토 결과는 아직 확인하지 못했습니다. [공개 배포 검증](#공개-배포-검증)과 네이토 채점은 별개입니다. [저장소 설명 변경](repository-descriptions.md)은 GitHub 메타데이터에 반영했습니다.
 
 ## 화면 폭과 테마
 
@@ -94,17 +94,21 @@ node tests/archive.cjs
 | R-023 | 순수 HTML·CSS·JS와 Chrome | PASS | HTML, CSS, JS | 외부 런타임 라이브러리 없이 Chrome에서 실행 |
 | R-024 | 여섯 학습 목표 | PASS | [학습 가이드](learning-guide.md) | 각 목표를 실제 함수·선택자와 화면 실험에 연결 |
 | R-025 | 실행 설명과 캡처 | PASS | [README](../README.md), [캡처](screenshots) | 실제 브라우저에서 데스크톱·모바일 두 테마 촬영 |
-| R-026 | GitHub와 Pages | PASS (기존 배포본) | `main` 루트 | Pages가 HTTP 200으로 열렸고, 실제 저장소 6개와 HTML·정적 파일 34개의 Git 객체 해시를 확인했습니다. [실행 결과](#공개-배포-검증) |
+| R-026 | GitHub와 Pages | PASS | `main` 루트 | Pages에서 실제 저장소 6개를 확인했고 HTML·정적 파일 42개의 Git 객체 해시가 배포 커밋과 일치했습니다. [실행 결과](#공개-배포-검증) |
 
 ## 공개 배포 검증
 
-아래 내용은 12월 17일에 검증한 기존 배포본 기록입니다. 제출 주소는 `main` 루트에 연결되어 있습니다. 게시 실행에서 **pages build and deployment**를 열면 대상 커밋과 성공 여부를 확인할 수 있습니다. [공개 사이트](https://xorua917.github.io/deburi-presents/) · [GitHub 게시 기록](https://github.com/xorua917/deburi-presents/actions)
+[공개 사이트](https://xorua917.github.io/deburi-presents/)는 `main` 루트에서 게시합니다. 2026년 12월 18일 [Archive 개선 커밋 423d808](https://github.com/xorua917/deburi-presents/commit/423d808e51b61fb3af8ffe7550220b681248a389)의 [Pages 배포 성공](https://github.com/xorua917/deburi-presents/actions/runs/50107941958)을 확인했습니다. 공개 HTML과 CSS·JS·그림·서체·캡처 총 42개 파일의 Git 객체 해시가 해당 커밋과 일치했습니다.
+
+Chrome에서 실제 [GitHub Archive](https://xorua917.github.io/deburi-presents/#archive)의 저장소 6개와 링크를 확인했습니다. 테마 저장, 모바일 메뉴, 이미지 확대, 폼 검증을 포함한 공개 화면 검사 14개가 통과했습니다. 390×844와 1440×900에서 문서 가로 넘침은 모두 0px였습니다.
 
 | 공개 주소에서 확인하는 위치 | 재현 방법 |
 | --- | --- |
 | 대표 프로젝트 | K-BUDDY에서 팀명과 수상일을, BLACK POPCORN에서 로고 보드와 8종 커버를 확인합니다. 각 대표작에는 확대 링크 두 개가 있습니다. [K-BUDDY](https://xorua917.github.io/deburi-presents/#k-buddy) · [BLACK POPCORN](https://xorua917.github.io/deburi-presents/#black-popcorn) |
 | 팬 활동 | [데부리띵](https://xorua917.github.io/deburi-presents/#deburithing)에서 정사각형 포스터를 연 뒤 Esc로 원래 위치에 돌아옵니다. |
 | 동적 자료 | **GITHUB ARCHIVE**에서 실제 공개 저장소 건수와 링크를 확인합니다. 이 목록은 방문 시점에 따라 바뀝니다. |
+
+### 이전 배포 기록
 
 2026년 12월 17일 개편 커밋 `2c090ae`의 Pages 배포가 완료됐습니다. 공개 HTML과 CSS·JS·서체·작품·캡처 등 총 34개 파일을 내려받아 Git 객체 해시가 일치하는지 비교했습니다. 실제 Chrome으로 접속했을 때 390×844와 1440×900에서 가로 넘침이 없었고, Archive에 ‘전체 · 저장소 6개’가 표시됐습니다. [해당 Pages 배포 기록](https://github.com/xorua917/deburi-presents/actions/runs/49896567585)
 

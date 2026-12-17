@@ -18,7 +18,7 @@
 
 HTML, CSS, JavaScript로 만든 정적 사이트입니다. 서체와 장면 이미지는 저장소에서 제공하고 프로젝트 목록은 방문 시 GitHub 공개 API로 조회합니다.
 
-개선본을 평가할 때는 `feature/peer-review-refinement`를 열고 주소 끝에 `#archive`를 붙이면 개발 기록으로 바로 이동합니다. [브랜치에서 확인할 항목](docs/peer-review-guide.md)
+[GitHub Archive 바로가기](https://xorua917.github.io/deburi-presents/#archive)에서 언어 필터를 바꿔 보세요. [동료평가 가이드](docs/peer-review-guide.md)에서 화면별 확인 방법과 해당 코드를 찾을 수 있습니다.
 
 ## 주요 기능
 
@@ -84,4 +84,4 @@ GitHub Archive의 필터와 오류 화면까지 보려면 [상태별 캡처 7장
 
 ## 배포
 
-[운영 사이트](https://xorua917.github.io/deburi-presents/)는 [main 브랜치](https://github.com/xorua917/deburi-presents/tree/main) 루트에서 게시됩니다. 개선 브랜치를 병합하기 전에는 운영 화면과 이 문서의 Archive 캡처가 다를 수 있습니다. [배포 검증](docs/verification.md#공개-배포-검증)
+[운영 사이트](https://xorua917.github.io/deburi-presents/)는 [main 브랜치](https://github.com/xorua917/deburi-presents/tree/main) 루트에서 게시됩니다. Archive는 GitHub의 최신 데이터를 사용하므로 저장소와 필터 목록은 캡처 시점과 달라질 수 있습니다. [배포 검증](docs/verification.md#공개-배포-검증)
